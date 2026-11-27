@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>♡ PINK EDIT CLUB ♡</title>
+<style>
+:root{--pink:#ff78b7;--hot:#ff4fa2;--pale:#fff0f7;--ink:#392333;--muted:#856d7d;--line:#ffd0e5;--white:#fffafd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#ff8fc3 1px,transparent 1px);background-size:18px 18px;z-index:-1}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{padding:18px 0;position:sticky;top:0;background:#fffaf0eF;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:1.2rem;font-weight:1000;letter-spacing:.04em;color:var(--hot)}.navlinks{display:flex;gap:20px;font-size:.9rem;font-weight:800}.navlinks a:hover{color:var(--hot)}
+.hero{padding:78px 0 55px;display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+.tag{display:inline-block;background:white;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--hot);font-weight:900;font-size:.8rem}
+h1{font-size:clamp(2.6rem,7vw,5.8rem);line-height:.98;letter-spacing:-.06em;margin:20px 0 18px}h1 span{color:var(--hot);text-shadow:3px 3px 0 white}
+.lead{color:var(--muted);line-height:1.8;max-width:520px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:999px;padding:13px 20px;background:var(--hot);color:white;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #d93685;display:inline-flex;align-items:center;justify-content:center}.btn.secondary{background:white;color:var(--hot);border:1px solid var(--line);box-shadow:0 5px 0 #f3c1d9}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d93685}
+.hero-art{background:linear-gradient(145deg,#ffc5df,#ff8fc3);border:3px solid white;border-radius:34px;padding:22px;min-height:290px;display:grid;place-items:center;box-shadow:0 14px 35px #e88bb344;transform:rotate(2deg)}
+.sticker{background:#fffafd;border:2px solid white;border-radius:28px;padding:25px;text-align:center;transform:rotate(-5deg);box-shadow:0 8px 0 #ee9bc4}.sticker .star{font-size:3.2rem}.sticker strong{display:block;font-size:1.5rem;color:var(--hot)}.sticker small{color:var(--muted);font-weight:800}
+section{padding:55px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:24px}.eyebrow{color:var(--hot);font-size:.78rem;font-weight:1000;letter-spacing:.12em}h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:6px 0}.sub{color:var(--muted);margin:0;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.type-block{margin-top:26px}.type-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--hot);font-size:1.35rem}.type-title span{font-size:.9rem;color:var(--muted)}.calendar{background:#fffafd;border:1px solid var(--line);border-radius:22px;padding:20px}.cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-day{min-height:72px;background:#fff4f9;border-radius:12px;padding:7px;font-size:.8rem}.cal-day b{display:block}.cal-day.today{outline:2px solid var(--hot)}.cal-day .event{display:block;margin-top:5px;font-size:.68rem;color:#b52c72;line-height:1.25}.cal-week{font-size:.75rem;text-align:center;color:var(--muted);font-weight:900;padding:5px}.work{background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 20px #d76e9a17}.preview{aspect-ratio:16/9;background:linear-gradient(135deg,#ffc4df,#ff83b9);display:grid;place-items:center;color:white;font-size:2.6rem;position:relative;overflow:hidden}.preview img,.preview video,.preview iframe{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;border:0}.preview iframe{background:#000;display:block;max-width:100%;min-width:0}.work{min-width:0;width:100%}.gallery>*{min-width:0}.play{position:relative;z-index:1;background:#ffffffb8;color:var(--hot);border-radius:50%;width:55px;height:55px;display:grid;place-items:center}.work-info{padding:15px}.work-info strong{display:block}.work-info small{color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:45px 20px;background:#fffafd;border:1px dashed #f2a6cb;border-radius:22px;color:var(--muted);line-height:1.8}
+.commission-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#fffafd;border:1px solid var(--line);border-radius:24px;padding:24px}.panel h3{margin:0 0 15px;color:var(--hot)}.steps{display:grid;gap:13px}.step{display:flex;gap:12px;align-items:flex-start;line-height:1.6}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pale);color:var(--hot);display:grid;place-items:center;font-weight:1000}.note{background:#fff0f7;border-radius:15px;padding:14px;color:var(--muted);font-size:.9rem;line-height:1.7}
+.admin{background:#fffafd;border:1px solid var(--line);border-radius:24px;padding:24px}.admin summary{font-weight:1000;color:var(--hot);cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}label{font-size:.85rem;font-weight:900;display:grid;gap:7px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.danger{background:#fff;color:#bd477e;border:1px solid var(--line);box-shadow:none}.admin-login{display:none;background:#fffafd;border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px auto;max-width:420px}.admin-login.show{display:block}#admin{display:none}#admin.unlocked{display:block}.admin-hint{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:10px}
+footer{text-align:center;padding:35px 0 50px;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:220px}.gallery{grid-template-columns:repeat(2,1fr)}.commission-grid{grid-template-columns:1fr}.navlinks{gap:10px;font-size:.8rem}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:480px){.wrap{width:min(100% - 28px,1100px)}.gallery{grid-template-columns:minmax(0,1fr)}.preview{aspect-ratio:16/9}.nav{align-items:center;flex-direction:row;flex-wrap:wrap}.navlinks{width:auto;justify-content:flex-end;flex-wrap:wrap}.work-info{padding:13px}.btn{max-width:100%;white-space:normal}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">♡ aeng ♡</a><nav class="navlinks"><a href="#works">에딧</a><a href="#commission">신청 안내</a></nav></div></header>
+<main>
+<div class="wrap hero">
+ <div><h1><span>aeng</span> ♡</h1><div class="actions"><a class="btn" href="#works">작품 구경하기 ✧</a><a class="btn secondary" href="#commission">신청 방법 보기</a></div></div>
+</div>
+<section id="works"><div class="wrap"><div class="section-head"><div><h2>EDITS <span style="color:var(--hot)">♡</span></h2><p class="sub">직접 만든 에딧들을 모아두는 공간이에요.</p></div></div><div class="type-block"><h3 class="type-title">A TYPE <span>효과 중심</span></h3><div class="gallery" id="galleryA"><div class="empty">A타입 작품이 아직 없어요 ♡</div></div></div>
+<div class="type-block"><h3 class="type-title">B TYPE <span>서사 중심</span></h3><div class="gallery" id="galleryB"><div class="empty">B타입 작품이 아직 없어요 ♡</div></div></div></div></section>
+<section id="commission"><div class="wrap">
+<div class="section-head"><div><h2>신청 방법 ✧</h2><p class="sub">신청서는 복사해서 작성한 뒤 오픈채팅으로 보내 주세요.</p></div></div>
+<div class="panel" style="margin-bottom:18px">
+<h3>♡ 필독사항</h3>
+<div class="steps">
+ <div class="step"><span class="num">♡</span><div><strong>가격 :</strong> ~40초 0.6 (10초당 0.1 추가) *완곡 (1.6)*</div></div>
+ <div class="step"><span class="num">♡</span><div>아이돌, 배우, 나페스, 알페스 모두 가능합니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>역량 부족으로 작업이 거절될 수 있으며, 이 경우 바로 환불해 드립니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>작업 마감 기한은 최대 3주입니다. 1주일 내 마감을 원하실 경우 0.3 추가금이 발생합니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>완성 후 수정은 무료입니다. 단, 무리한 수정은 어렵습니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>재신청 시 10% 할인, 하투하 10% 할인이 적용됩니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>모든 작업은 입금 확인 후 시작합니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>개인 사정으로 인한 환불은 불가합니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>자세하고 꼼꼼하게 신청해 주실수록 작품 퀄리티가 높아집니다.</div></div>
+ <div class="step"><span class="num">♡</span><div>원하시는 스토리 방향은 신청서의 추가 요청 사항에 적어 주세요.</div></div>
+</div>
+</div>
+<div class="panel">
+<h3>♡ 커미션 신청서</h3>
+<div class="note" id="requestText" style="white-space:pre-line">커미션 목적 :
+
+인물, CP 간단한 캐해 :
+
+노래 가수와 제목 + 원하는 구간 :
+
+영상 비율 (없을 시 맞춰서 진행) :
+
+샘플 공개 여부 (공개 원하지 않을 시 0.5 추가금) :
+
+영상 자료 및 레퍼런스 (영상 자료 필수 / 레퍼런스는 원하는 흐름만 잡아주셔도 OK) :
+
+추가 요청 :
+
+A타입 / B타입 :</div>
+<div class="admin-actions"><button class="btn" onclick="copyRequest()">신청서 복사하기 ♡</button><a class="btn secondary" id="openChatLink" href="#" target="_blank" rel="noopener">오픈채팅으로 신청하기</a></div>
+<p class="sub" style="margin-top:12px;font-size:.82rem">※ 오픈채팅 링크가 연결되어 있어요.</p>
+</div>
+<div style="margin-top:34px"><div class="section-head"><div><h2>커미션 일정 ♡</h2><p class="sub">월별 일정과 신청 가능 여부를 확인해 주세요.</p></div></div>
+<div class="calendar"><div class="cal-head"><button class="btn secondary" onclick="changeMonth(-1)">‹</button><strong id="calTitle"></strong><button class="btn secondary" onclick="changeMonth(1)">›</button></div><div class="cal-grid" id="calendarGrid"></div><p class="sub" style="font-size:.8rem;margin-top:12px">날짜별 일정은 관리자 페이지에서 등록할 수 있어요.</p></div></div>
+</div></section>
+
+<div class="wrap"><div class="admin-login" id="adminLogin"><h3 style="margin-top:0;color:var(--hot)">관리자 로그인 ♡</h3><form onsubmit="return loginAdmin(event)"><label>관리자 이메일<input id="adminEmail" type="email" autocomplete="username" required placeholder="Supabase 관리자 이메일"></label><label style="margin-top:10px">비밀번호<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Supabase 관리자 비밀번호"></label><div class="admin-actions"><button class="btn" type="submit">로그인</button><button class="btn secondary" type="button" onclick="closeAdminLogin()">닫기</button></div></form><p class="admin-hint">관리자 전용 메뉴입니다.</p></div></div>
+<section id="admin"><div class="wrap"><div class="section-head"><div><h2>관리자 페이지 ⚙</h2><p class="sub">작품을 추가하고 커미션 안내 정보를 수정할 수 있어요.</p></div></div>
+<details class="admin" open><summary>관리자 도구</summary>
+<div class="formgrid">
+<label>작품 제목<input id="title" placeholder="예: spring mood edit"></label>
+<label>작품 설명<input id="desc" placeholder="예: soft / dreamy"></label>\n<label>작품 타입<select id="workType"><option value="A">A타입 · 효과 중심</option><option value="B">B타입 · 서사 중심</option></select></label>
+<label class="wide">영상 URL (유튜브 링크 또는 공개 mp4 주소)<input id="videoUrl" type="url" placeholder="YouTube 영상 링크 또는 mp4 주소"></label>
+<label class="wide">오픈채팅 링크<input id="chatInput" type="url" value="https://open.kakao.com/o/sX7eBZYi" placeholder="https://open.kakao.com/o/..."></label>\n<label class="wide">일정 날짜<input id="eventDate" type="date"></label>\n<label>일정 내용<input id="eventTitle" placeholder="예: 작업 중 / 신청 마감"></label>\n<label class="wide">문의 연락처<input id="contactInput" placeholder="예: Instagram @your_id"></label>
+</div><div class="admin-actions"><button class="btn" onclick="addWork()">작품 추가하기 ♡</button><button class="btn secondary" onclick="saveChat()">오픈채팅 링크 저장</button><button class="btn secondary" onclick="addEvent()">일정 등록</button><button class="btn danger" onclick="clearWorks()">작품 목록 비우기</button></div>
+<p class="sub" style="margin-top:14px;font-size:.82rem">작품은 영상 URL로 등록해 주세요. 등록한 작품과 일정은 모든 기기에서 공유됩니다. 관리자 로그인 후에만 등록·삭제할 수 있어요.</p>
+</details><div class="admin-actions"><button class="btn secondary" onclick="lockAdmin()">로그아웃</button></div></div></section>
+</main><footer>♡ aeng ♡ <span style="opacity:.35">·</span> <button type="button" onclick="openAdminLogin()" style="border:0;background:transparent;color:var(--muted);font:inherit;font-size:.75rem;cursor:pointer">관리자</button></footer>
+<script>
+const SUPABASE_URL='https://soiaarencpxfjgkwbdtg.supabase.co';
+const SUPABASE_KEY='sb_publishable_iZaNUxtYLRE-FSFBkHSKxg_IIR679d4';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let works=[], events=[], shownMonth=new Date(), adminSession=null;
+function openAdminLogin(){document.getElementById('adminLogin').classList.add('show');document.getElementById('adminEmail').focus()}
+function closeAdminLogin(){document.getElementById('adminLogin').classList.remove('show')}
+async function loginAdmin(event){
+ event.preventDefault();
+ const email=document.getElementById('adminEmail').value.trim();
+ const password=document.getElementById('adminPassword').value;
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){alert('로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.');return false}
+ adminSession=data.session;
+ document.getElementById('admin').classList.add('unlocked');
+ await refreshData();closeAdminLogin();
+ document.getElementById('adminPassword').value='';
+ document.getElementById('admin').scrollIntoView({behavior:'smooth'});
+ return false;
+}
+async function lockAdmin(){
+ await sb.auth.signOut();adminSession=null;
+ document.getElementById('admin').classList.remove('unlocked');
+ document.getElementById('adminLogin').classList.remove('show');
+ render();renderCalendar();window.scrollTo({top:0,behavior:'smooth'});
+}
+function isAdmin(){return !!adminSession && !!document.getElementById('admin').classList.contains('unlocked')}
+const PUBLIC_WORKS=[{title:'여우 같은 내 친구',desc:'♡',src:'https://youtu.be/neRDcEFSEGY',type:'B',id:'seed'}];
+async function refreshData(){
+ const [{data:w,error:we},{data:e,error:ee}]=await Promise.all([
+  sb.from('works').select('*').order('created_at',{ascending:false}),
+  sb.from('calendar_events').select('*').order('event_date',{ascending:true})
+ ]);
+ if(we){
+  console.error('Supabase works 조회 오류:',we);
+  const detail=[we.message,we.code?'코드: '+we.code:'',we.details?'상세: '+we.details:'',we.hint?'힌트: '+we.hint:''].filter(Boolean).join('\\n');
+  alert('작품 조회 실패\\n\\n'+(detail||'오류 내용이 비어 있습니다.')+'\\n\\n이 문구를 그대로 보내 주세요.');
+  works=PUBLIC_WORKS.slice();
+ } else {
+  works=(w||[]).map(x=>({id:x.id,title:x.title,desc:x.description||'',src:x.video_url,type:x.type||'A'}));
+  if(!works.some(x=>x.title==='여우 같은 내 친구'))works.push(...PUBLIC_WORKS);
+ }
+ if(ee){
+  console.error('Supabase calendar_events 조회 오류:',ee);
+  const detail=[ee.message,ee.code?'코드: '+ee.code:'',ee.details?'상세: '+ee.details:'',ee.hint?'힌트: '+ee.hint:''].filter(Boolean).join('\\n');
+  alert('일정 조회 실패\\n\\n'+(detail||'오류 내용이 비어 있습니다.'));
+ } else events=(e||[]).map(x=>({id:x.id,date:x.event_date,title:x.title}));
+ render();renderCalendar();
+}
+async function load(){
+ const {data}=await sb.auth.getSession();
+ adminSession=data.session;
+ if(adminSession)document.getElementById('admin').classList.add('unlocked');
+ const link=document.getElementById('openChatLink');
+ link.href='https://open.kakao.com/o/sX7eBZYi';link.textContent='오픈채팅으로 신청하기';
+ document.getElementById('chatInput').value='https://open.kakao.com/o/sX7eBZYi';
+ await refreshData();
+}
+function render(){
+ renderType('A','galleryA'); renderType('B','galleryB');
+}
+function getYouTubeEmbedUrl(raw){
+ try{
+  const u=new URL(raw);
+  let id='';
+  if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be')) id=u.pathname.split('/').filter(Boolean)[0]||'';
+  else if(u.hostname.includes('youtube.com')||u.hostname.includes('youtube-nocookie.com')){
+   if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+   else if(/^\/(embed|shorts|live)\//.test(u.pathname)) id=u.pathname.split('/')[2]||'';
+  }
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id)) return '';
+  return 'https://www.youtube.com/embed/'+id+'?playsinline=1&rel=0';
+ }catch(e){return ''}
+}
+function renderType(type,id){
+ const g=document.getElementById(id);g.innerHTML='';
+ const selected=works.map((w,i)=>({...w,_index:i})).filter(w=>(w.type||'A')===type);
+ if(!selected.length){g.innerHTML='<div class="empty">'+(type==='A'?'A타입(효과 중심)':'B타입(서사 중심)')+' 작품이 아직 없어요 ♡</div>';return}
+ selected.forEach(w=>{
+  const card=document.createElement('article');card.className='work';
+  const p=document.createElement('div');p.className='preview';
+  if(w.src){
+   const yt=getYouTubeEmbedUrl(w.src);
+   if(yt){
+    const frame=document.createElement('iframe');
+    frame.src=yt;frame.title=(w.title||'aeng 작품')+' YouTube 영상';
+    frame.loading='lazy';frame.referrerPolicy='origin';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;p.appendChild(frame);
+   }else{
+    const media=document.createElement('video');media.src=w.src;media.controls=true;media.playsInline=true;media.preload='metadata';p.appendChild(media);
+   }
+  }else{p.innerHTML='<span class="play">▶</span>'}
+  const info=document.createElement('div');info.className='work-info';
+  const strong=document.createElement('strong');strong.textContent=w.title||'제목 없음';
+  const small=document.createElement('small');small.textContent=w.desc||'♡';
+  info.append(strong,small);
+  if(getYouTubeEmbedUrl(w.src)){
+   const watch=document.createElement('a');
+   watch.href=w.src;watch.target='_blank';watch.rel='noopener noreferrer';
+   watch.className='btn secondary';watch.style.marginTop='12px';
+   watch.textContent='YouTube에서 보기 ↗';info.appendChild(watch);
+  }
+  if(isAdmin()){
+   const del=document.createElement('button');del.className='btn danger';del.style.marginTop='12px';del.textContent='삭제';
+   del.onclick=async()=>{if(!isAdmin())return;if(confirm('이 작품을 삭제할까요?')){const {error}=await sb.from('works').delete().eq('id',w.id);if(error){alert('삭제에 실패했어요.');return}await refreshData()}};
+   info.appendChild(del);
+  }
+  card.append(p,info);g.appendChild(card);
+ });
+}
+async function addWork(){
+ if(!isAdmin()){alert('관리자 로그인 후 이용해 주세요.');return}
+ const title=document.getElementById('title').value.trim(),desc=document.getElementById('desc').value.trim(),type=document.getElementById('workType').value,url=document.getElementById('videoUrl').value.trim();
+ if(!title||!url){alert('작품 제목과 영상 URL을 입력해 주세요.');return}
+ const {error}=await sb.from('works').insert({title,description:desc,type,video_url:url});
+ if(error){alert('작품 등록에 실패했어요. 테이블 컬럼 설정을 확인해 주세요.');console.error(error);return}
+ ['title','desc','videoUrl'].forEach(id=>document.getElementById(id).value='');
+ await refreshData();alert('작품을 모든 기기에 공개했어요! ♡');
+}
+async function clearWorks(){
+ if(!isAdmin())return;
+ if(confirm('등록된 작품을 모두 삭제할까요? (기본 샘플 작품은 다시 표시됩니다)')){
+  const {error}=await sb.from('works').delete().not('id','is',null);
+  if(error){alert('삭제에 실패했어요.');return}await refreshData();
+ }
+}
+function saveChat(){alert('오픈채팅 주소는 현재 기본 링크로 연결되어 있어요. 링크 변경 기능은 다음 단계에서 데이터베이스 설정을 추가한 뒤 연결할게요.')}
+async function addEvent(){
+ if(!isAdmin()){alert('관리자 로그인 후 이용해 주세요.');return}
+ const date=document.getElementById('eventDate').value,title=document.getElementById('eventTitle').value.trim();
+ if(!date||!title){alert('일정 날짜와 내용을 입력해 주세요.');return}
+ const {error}=await sb.from('calendar_events').insert({event_date:date,title});
+ if(error){alert('일정 등록에 실패했어요.');console.error(error);return}
+ document.getElementById('eventDate').value='';document.getElementById('eventTitle').value='';
+ await refreshData();
+}
+function renderCalendar(){
+ const y=shownMonth.getFullYear(),m=shownMonth.getMonth();document.getElementById('calTitle').textContent=y+'년 '+(m+1)+'월';
+ const grid=document.getElementById('calendarGrid');grid.innerHTML='';
+ ['일','월','화','수','목','금','토'].forEach(d=>{const el=document.createElement('div');el.className='cal-week';el.textContent=d;grid.appendChild(el)});
+ const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),today=new Date();
+ for(let i=0;i<first;i++){const blank=document.createElement('div');grid.appendChild(blank)}
+ for(let day=1;day<=last;day++){const date=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');const cell=document.createElement('div');cell.className='cal-day';if(y===today.getFullYear()&&m===today.getMonth()&&day===today.getDate())cell.classList.add('today');const num=document.createElement('b');num.textContent=day;cell.appendChild(num);events.filter(e=>e.date===date).forEach(e=>{const tag=document.createElement('span');tag.className='event';tag.textContent=e.title;cell.appendChild(tag);if(isAdmin()&&e.id){const x=document.createElement('button');x.type='button';x.textContent=' ×';x.style.cssText='border:0;background:transparent;color:#bd477e;cursor:pointer';x.onclick=async()=>{if(confirm('이 일정을 삭제할까요?')){const {error}=await sb.from('calendar_events').delete().eq('id',e.id);if(error)alert('삭제에 실패했어요.');else await refreshData()}};tag.appendChild(x)}});grid.appendChild(cell)}
+}
+function changeMonth(delta){shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+delta,1);renderCalendar()}
+function copyRequest(){const t='커미션 목적 :\\n\\n인물, CP 간단한 캐해 :\\n\\n노래 가수와 제목 + 원하는 구간 :\\n\\n영상 비율 (없을 시 맞춰서 진행) :\\n\\n샘플 공개 여부 (공개 원하지 않을 시 0.5 추가금) :\\n\\n영상 자료 및 레퍼런스 (영상 자료 필수 / 레퍼런스는 원하는 흐름만 잡아주셔도 OK) :\\n\\n추가 요청 :\\n\\nA타입 / B타입 :';if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('신청서를 복사했어요!')).catch(()=>alert(t));else alert(t)}
+sb.auth.onAuthStateChange((_event,session)=>{adminSession=session;if(!session){document.getElementById('admin').classList.remove('unlocked')} });
+load();
+</script>
+</body></html>
